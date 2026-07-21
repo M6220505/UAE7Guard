@@ -14,6 +14,28 @@ A comprehensive blockchain security platform designed to protect users in the UA
 
 ## Quick Start
 
+### Website
+
+The bilingual Next.js website and security dashboard are the primary web interface.
+
+```bash
+npm install
+cp .env.example .env
+npm run web:dev
+```
+
+Open `http://localhost:3000`. Keep the UAE7Guard API running on port `5000`, or set
+`UAE7GUARD_API_URL` to the HTTPS address of an existing API service. The website
+proxies wallet checks through its own server so private API configuration is never
+exposed to the browser.
+
+Production website commands:
+
+```bash
+npm run web:build
+npm run web:start
+```
+
 ### 1. Clone and Install
 
 ```bash
@@ -222,33 +244,21 @@ See [supabase-schema.sql](./supabase-schema.sql) for complete schema.
 
 ## Deployment
 
-### Vercel + Supabase (Recommended)
+### Docker website deployment
 
-This project is optimized for Vercel deployment with Supabase database.
+The website can run on a VPS or any container host. It does not require Vercel.
 
-1. **Create Supabase Project:**
-   - Visit https://supabase.com
-   - Create a new project
-   - Copy the connection string
+```bash
+docker build -f Dockerfile.website -t uae7guard-website .
+docker run -p 3000:3000 \
+  -e UAE7GUARD_API_URL=https://api.example.com \
+  uae7guard-website
+```
 
-2. **Deploy to Vercel:**
-   ```bash
-   # Install Vercel CLI
-   npm i -g vercel
+Place any standard HTTPS reverse proxy in front of port `3000` and configure the
+public domain there.
 
-   # Deploy
-   vercel
-   ```
-
-3. **Configure Environment Variables:**
-   Add all required variables in Vercel dashboard
-
-4. **Run Database Setup:**
-   ```bash
-   npm run db:setup
-   ```
-
-### Docker
+### Full API stack
 
 ```bash
 # Build and run with Docker Compose
