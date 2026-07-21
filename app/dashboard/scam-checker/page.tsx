@@ -18,10 +18,7 @@ import {
   Database,
   Loader2,
   Info,
-  Wallet,
-  ArrowRightLeft,
   Clock,
-  Hash,
   ChevronDown,
 } from "lucide-react"
 
@@ -38,14 +35,30 @@ interface DatabaseSource {
 interface CheckResult {
   address: string
   network: Network
-  riskScore: number
   riskLevel: RiskLevel
   databases: DatabaseSource[]
-  walletAge: string
-  transactions: number
-  balance: string
-  walletType: string
+  totalReports: number
+  warnings: string[]
+  recommendations: string[]
   lastChecked: string
+}
+
+interface ScamCheckApiResponse {
+  success: boolean
+  address: string
+  isScam: boolean
+  overallRiskLevel: "LOW" | "MEDIUM" | "HIGH" | "CRITICAL"
+  totalReports: number
+  warnings: string[]
+  recommendations: string[]
+  checkedAt: string
+  sources: {
+    chainabuse?: { success: boolean; totalReports: number }
+    bitcoinabuse?: { success: boolean; reports: number }
+    etherscan?: { success: boolean; isScam: boolean; labels: string[] }
+  }
+  error?: string
+  message?: string
 }
 
 const networks: { id: Network; name: string; color: string }[] = [
@@ -57,10 +70,10 @@ const networks: { id: Network; name: string; color: string }[] = [
   { id: "zksync", name: "zkSync", color: "bg-indigo-500" },
 ]
 
-function getRiskLevel(score: number): RiskLevel {
-  if (score <= 25) return "safe"
-  if (score <= 50) return "suspicious"
-  if (score <= 75) return "dangerous"
+function normalizeRiskLevel(level: ScamCheckApiResponse["overallRiskLevel"]): RiskLevel {
+  if (level === "LOW") return "safe"
+  if (level === "MEDIUM") return "suspicious"
+  if (level === "HIGH") return "dangerous"
   return "critical"
 }
 
@@ -129,50 +142,44 @@ function getRiskLabel(level: RiskLevel, t: ReturnType<typeof useI18n>["t"]): str
   }
 }
 
-function simulateCheck(address: string, network: Network): CheckResult {
-  // Generate a deterministic-looking but varied risk score from the address
-  let hash = 0
-  for (let i = 0; i < address.length; i++) {
-    hash = (hash << 5) - hash + address.charCodeAt(i)
-    hash |= 0
-  }
-  const riskScore = Math.abs(hash % 101)
-  const riskLevel = getRiskLevel(riskScore)
+function mapApiResult(payload: ScamCheckApiResponse, network: Network): CheckResult {
+  const riskLevel = normalizeRiskLevel(payload.overallRiskLevel)
+  const databases: DatabaseSource[] = []
 
-  const chainAbuseFound = riskScore > 40
-  const bitcoinAbuseFound = riskScore > 60 && network === "bitcoin"
-  const etherscanFound = riskScore > 55
+  if (payload.sources.chainabuse) {
+    databases.push({
+      name: "ChainAbuse",
+      translationKey: "chainAbuse",
+      found: payload.sources.chainabuse.totalReports > 0,
+      reports: payload.sources.chainabuse.totalReports,
+    })
+  }
+  if (payload.sources.bitcoinabuse) {
+    databases.push({
+      name: "BitcoinAbuse",
+      translationKey: "bitcoinAbuse",
+      found: payload.sources.bitcoinabuse.reports > 0,
+      reports: payload.sources.bitcoinabuse.reports,
+    })
+  }
+  if (payload.sources.etherscan) {
+    databases.push({
+      name: "Etherscan Labels",
+      translationKey: "etherscan",
+      found: payload.sources.etherscan.isScam,
+      reports: payload.sources.etherscan.labels.length,
+    })
+  }
 
   return {
-    address,
+    address: payload.address,
     network,
-    riskScore,
     riskLevel,
-    databases: [
-      {
-        name: "ChainAbuse",
-        translationKey: "chainAbuse",
-        found: chainAbuseFound,
-        reports: chainAbuseFound ? Math.abs(hash % 24) + 1 : 0,
-      },
-      {
-        name: "BitcoinAbuse",
-        translationKey: "bitcoinAbuse",
-        found: bitcoinAbuseFound,
-        reports: bitcoinAbuseFound ? Math.abs((hash >> 4) % 15) + 1 : 0,
-      },
-      {
-        name: "Etherscan Labels",
-        translationKey: "etherscan",
-        found: etherscanFound,
-        reports: etherscanFound ? Math.abs((hash >> 8) % 8) + 1 : 0,
-      },
-    ],
-    walletAge: `${Math.abs(hash % 48) + 1} months`,
-    transactions: Math.abs((hash >> 2) % 5000) + 10,
-    balance: `${(Math.abs((hash >> 3) % 10000) / 100).toFixed(2)} ${network === "bitcoin" ? "BTC" : "ETH"}`,
-    walletType: riskScore > 50 ? "Contract" : "EOA",
-    lastChecked: new Date().toLocaleString(),
+    databases,
+    totalReports: payload.totalReports,
+    warnings: payload.warnings,
+    recommendations: payload.recommendations,
+    lastChecked: payload.checkedAt,
   }
 }
 
@@ -201,19 +208,32 @@ export default function ScamCheckerPage() {
   const [result, setResult] = useState<CheckResult | null>(null)
   const [copied, setCopied] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [checkError, setCheckError] = useState("")
 
   const selectedNetwork = networks.find((n) => n.id === network)!
 
-  const handleCheck = () => {
+  const handleCheck = async () => {
     if (!address.trim()) return
     setIsChecking(true)
     setResult(null)
+    setCheckError("")
 
-    setTimeout(() => {
-      const checkResult = simulateCheck(address.trim(), network)
-      setResult(checkResult)
+    try {
+      const response = await fetch("/api/wallet/scam-check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ address: address.trim(), network }),
+      })
+      const payload = (await response.json()) as ScamCheckApiResponse
+      if (!response.ok || !payload.success) {
+        throw new Error(payload.message || payload.error || "Security sources are temporarily unavailable")
+      }
+      setResult(mapApiResult(payload, network))
+    } catch (error) {
+      setCheckError(error instanceof Error ? error.message : "Security check failed")
+    } finally {
       setIsChecking(false)
-    }, 2000)
+    }
   }
 
   const handleCopy = () => {
@@ -225,7 +245,7 @@ export default function ScamCheckerPage() {
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Enter") {
-      handleCheck()
+      void handleCheck()
     }
   }
 
@@ -308,6 +328,13 @@ export default function ScamCheckerPage() {
         </div>
       </div>
 
+      {checkError && (
+        <div role="alert" className="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-500">
+          <p className="font-medium">Security sources unavailable</p>
+          <p className="mt-1 text-xs opacity-90">{checkError}</p>
+        </div>
+      )}
+
       {/* Loading State */}
       {isChecking && (
         <div className="flex flex-col items-center justify-center gap-4 py-16">
@@ -343,45 +370,20 @@ export default function ScamCheckerPage() {
 
           {/* Risk Score & Level */}
           <div className="grid gap-4 sm:grid-cols-2">
-            {/* Risk Score Gauge */}
+            {/* Database risk band */}
             <div className={`rounded-xl border bg-card p-5 ${getRiskBorderColor(result.riskLevel)}`}>
               <div className="mb-4 flex items-center gap-2">
                 <Database className="h-4 w-4 text-muted-foreground" />
                 <h3 className="text-sm font-medium text-muted-foreground">
-                  {t.scamChecker.riskScore}
+                  Database risk band
                 </h3>
               </div>
               <div className="flex items-center gap-6">
-                {/* Circular Gauge */}
-                <div className="relative h-28 w-28 flex-shrink-0">
-                  <svg className="h-28 w-28 -rotate-90" viewBox="0 0 120 120">
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r="50"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="10"
-                      className="text-muted"
-                    />
-                    <circle
-                      cx="60"
-                      cy="60"
-                      r="50"
-                      fill="none"
-                      strokeWidth="10"
-                      strokeLinecap="round"
-                      strokeDasharray={`${(result.riskScore / 100) * 314} 314`}
-                      className={getRiskColor(result.riskLevel)}
-                      stroke="currentColor"
-                    />
-                  </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center">
-                    <span className={`text-2xl font-bold ${getRiskColor(result.riskLevel)}`}>
-                      {result.riskScore}
-                    </span>
-                    <span className="text-[10px] text-muted-foreground">/100</span>
-                  </div>
+                <div className="flex h-28 w-28 flex-shrink-0 flex-col items-center justify-center rounded-lg bg-muted">
+                  <span className={`text-3xl font-bold ${getRiskColor(result.riskLevel)}`}>
+                    {result.totalReports}
+                  </span>
+                  <span className="text-[10px] text-muted-foreground">SOURCE REPORTS</span>
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
@@ -395,13 +397,9 @@ export default function ScamCheckerPage() {
                       ? t.scamChecker.noThreats
                       : t.scamChecker.threatsFound}
                   </p>
-                  {/* Risk bar */}
-                  <div className="h-2 w-full rounded-full bg-muted">
-                    <div
-                      className={`h-2 rounded-full transition-all ${getRiskBgColor(result.riskLevel)}`}
-                      style={{ width: `${result.riskScore}%` }}
-                    />
-                  </div>
+                  <p className="text-[11px] text-muted-foreground">
+                    The band comes directly from source report counts and critical labels. No synthetic score is generated.
+                  </p>
                 </div>
               </div>
             </div>
@@ -453,29 +451,29 @@ export default function ScamCheckerPage() {
                 <div className="flex items-center gap-2">
                   <Clock className="h-3.5 w-3.5 text-muted-foreground" />
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Wallet Age</p>
-                    <p className="text-xs font-medium">{result.walletAge}</p>
+                    <p className="text-[10px] text-muted-foreground">Checked</p>
+                    <p className="text-xs font-medium">{new Date(result.lastChecked).toLocaleString()}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <ArrowRightLeft className="h-3.5 w-3.5 text-muted-foreground" />
+                  <Database className="h-3.5 w-3.5 text-muted-foreground" />
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Transactions</p>
-                    <p className="text-xs font-medium">{result.transactions.toLocaleString()}</p>
+                    <p className="text-[10px] text-muted-foreground">Reports</p>
+                    <p className="text-xs font-medium">{result.totalReports}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Wallet className="h-3.5 w-3.5 text-muted-foreground" />
+                  <Shield className="h-3.5 w-3.5 text-muted-foreground" />
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Balance</p>
-                    <p className="text-xs font-medium">{result.balance}</p>
+                    <p className="text-[10px] text-muted-foreground">Sources checked</p>
+                    <p className="text-xs font-medium">{result.databases.length}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Hash className="h-3.5 w-3.5 text-muted-foreground" />
+                  <Info className="h-3.5 w-3.5 text-muted-foreground" />
                   <div>
-                    <p className="text-[10px] text-muted-foreground">Type</p>
-                    <p className="text-xs font-medium">{result.walletType}</p>
+                    <p className="text-[10px] text-muted-foreground">Network</p>
+                    <p className="text-xs font-medium">{selectedNetwork.name}</p>
                   </div>
                 </div>
               </div>
@@ -532,15 +530,34 @@ export default function ScamCheckerPage() {
             </div>
           </div>
 
+          {(result.warnings.length > 0 || result.recommendations.length > 0) && (
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-border bg-card p-5">
+                <h3 className="text-sm font-medium">Evidence warnings</h3>
+                {result.warnings.length > 0 ? (
+                  <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
+                    {result.warnings.map((warning) => <li key={warning}>{warning}</li>)}
+                  </ul>
+                ) : <p className="mt-3 text-xs text-muted-foreground">No warning returned by the connected sources.</p>}
+              </div>
+              <div className="rounded-xl border border-border bg-card p-5">
+                <h3 className="text-sm font-medium">Recommended action</h3>
+                <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
+                  {result.recommendations.map((recommendation) => <li key={recommendation}>{recommendation}</li>)}
+                </ul>
+              </div>
+            </div>
+          )}
+
           {/* Action Buttons */}
           <div className="flex flex-col gap-3 sm:flex-row">
-            <button
-              type="button"
+            <a
+              href="/dashboard/reports"
               className="flex items-center justify-center gap-2 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
             >
               <Flag className="h-4 w-4" />
               {t.scamChecker.reportScam}
-            </button>
+            </a>
             <a
               href={getExplorerUrl(result.address, result.network)}
               target="_blank"
@@ -573,8 +590,8 @@ export default function ScamCheckerPage() {
             </div>
             <h3 className="mb-1 text-sm font-semibold">Deep Analysis</h3>
             <p className="text-xs text-muted-foreground">
-              Each address check includes wallet age verification, transaction history analysis,
-              balance tracking, and contract type identification.
+              Every result is built only from connected source responses. Missing evidence is shown
+              as unavailable instead of being replaced with synthetic wallet activity.
             </p>
           </div>
           <div className="rounded-xl border border-border bg-card p-5">
