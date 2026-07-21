@@ -1,282 +1,252 @@
 "use client"
 
+import { FormEvent, useState } from "react"
 import Link from "next/link"
-import { useI18n } from "@/lib/i18n"
+import { ArrowUpRight, Globe2, LockKeyhole, Radar, Search, ShieldCheck } from "lucide-react"
 import { useAuth } from "@/components/auth-provider"
-import { useTheme } from "next-themes"
-import {
-  Shield,
-  Search,
-  Eye,
-  Brain,
-  Lock,
-  Globe,
-  ArrowRight,
-  CheckCircle,
-  Users,
-  TrendingUp,
-  Moon,
-  Sun,
-  Zap,
-  BarChart3,
-} from "lucide-react"
+import { useI18n } from "@/lib/i18n"
 
-const features = [
-  {
-    icon: Search,
-    color: "bg-emerald-500/10 text-emerald-500",
-    titleEn: "Scam Detection",
-    titleAr: "\u0643\u0634\u0641 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0644",
-    descEn: "Check addresses against ChainAbuse, BitcoinAbuse, and Etherscan databases in real-time",
-    descAr: "\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0639\u0646\u0627\u0648\u064a\u0646 \u0645\u0642\u0627\u0628\u0644 \u0642\u0648\u0627\u0639\u062f \u0628\u064a\u0627\u0646\u0627\u062a \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0644 \u0641\u064a \u0627\u0644\u0648\u0642\u062a \u0627\u0644\u0641\u0639\u0644\u064a",
+const copy = {
+  en: {
+    navAction: "Open security console",
+    title: "Know the address before you trust the transaction.",
+    intro: "UAE7Guard checks blockchain addresses against live abuse intelligence and turns the evidence into a clear decision.",
+    scannerTitle: "Check an address",
+    scannerNote: "No wallet connection. No transaction signing.",
+    address: "Wallet or contract address",
+    addressPlaceholder: "Paste the address you want to verify",
+    network: "Network",
+    scan: "Run security check",
+    scanning: "Checking live sources...",
+    safe: "No direct abuse report found",
+    risky: "Known risk signals detected",
+    reports: "source reports",
+    score: "risk score",
+    sources: "Intelligence sources",
+    sourceCopy: "ChainAbuse, BitcoinAbuse and Etherscan are queried through the UAE7Guard risk service.",
+    monitoring: "Continuous monitoring",
+    monitoringCopy: "Watch selected wallets and surface suspicious movement without surrendering custody.",
+    escrow: "Transaction safeguards",
+    escrowCopy: "Use documented escrow workflows and an auditable dispute trail for peer-to-peer transfers.",
+    networks: "Ethereum · Bitcoin · Polygon · Arbitrum · Optimism · zkSync",
+    evidence: "Evidence first. Scores second.",
+    evidenceCopy: "Every result identifies what was found, where it came from, and when the check ran. If a source is unavailable, UAE7Guard says so.",
+    dashboard: "Enter dashboard",
+    privacy: "UAE7Guard does not ask for seed phrases or private keys.",
   },
-  {
-    icon: Eye,
-    color: "bg-blue-500/10 text-blue-500",
-    titleEn: "Wallet Monitoring",
-    titleAr: "\u0645\u0631\u0627\u0642\u0628\u0629 \u0627\u0644\u0645\u062d\u0627\u0641\u0638",
-    descEn: "Real-time transaction tracking with instant alerts for suspicious activity",
-    descAr: "\u062a\u062a\u0628\u0639 \u0627\u0644\u0645\u0639\u0627\u0645\u0644\u0627\u062a \u0641\u064a \u0627\u0644\u0648\u0642\u062a \u0627\u0644\u0641\u0639\u0644\u064a \u0645\u0639 \u062a\u0646\u0628\u064a\u0647\u0627\u062a \u0641\u0648\u0631\u064a\u0629",
+  ar: {
+    navAction: "افتح منصة الحماية",
+    title: "اعرف العنوان قبل أن تثق بالمعاملة.",
+    intro: "يتحقق UAE7Guard من عناوين البلوك تشين عبر مصادر بلاغات مباشرة، ثم يحول الأدلة إلى قرار واضح.",
+    scannerTitle: "افحص عنوانًا",
+    scannerNote: "لا ربط للمحفظة ولا توقيع للمعاملات.",
+    address: "عنوان المحفظة أو العقد",
+    addressPlaceholder: "الصق العنوان الذي تريد التحقق منه",
+    network: "الشبكة",
+    scan: "ابدأ فحص الحماية",
+    scanning: "جارٍ التحقق من المصادر المباشرة...",
+    safe: "لم يتم العثور على بلاغ احتيال مباشر",
+    risky: "تم اكتشاف مؤشرات مخاطر معروفة",
+    reports: "بلاغات مصدرية",
+    score: "درجة المخاطر",
+    sources: "مصادر المعلومات",
+    sourceCopy: "يتم فحص ChainAbuse وBitcoinAbuse وEtherscan من خلال خدمة مخاطر UAE7Guard.",
+    monitoring: "مراقبة مستمرة",
+    monitoringCopy: "راقب المحافظ المحددة واكتشف التحركات المشبوهة دون التخلي عن ملكية أصولك.",
+    escrow: "ضمان المعاملات",
+    escrowCopy: "استخدم إجراءات ضمان موثقة وسجل نزاعات قابلًا للتدقيق للتحويلات بين الأفراد.",
+    networks: "Ethereum · Bitcoin · Polygon · Arbitrum · Optimism · zkSync",
+    evidence: "الأدلة أولًا، والدرجة ثانيًا.",
+    evidenceCopy: "كل نتيجة توضح ما تم العثور عليه ومصدره ووقت الفحص. وإذا تعذر الوصول إلى مصدر، يذكر UAE7Guard ذلك بوضوح.",
+    dashboard: "ادخل لوحة التحكم",
+    privacy: "لن يطلب UAE7Guard العبارة السرية أو المفتاح الخاص.",
   },
-  {
-    icon: Brain,
-    color: "bg-purple-500/10 text-purple-500",
-    titleEn: "AI Risk Analysis",
-    titleAr: "\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a",
-    descEn: "GPT-4 powered fraud detection with pattern recognition across $14B+ in documented scams",
-    descAr: "\u0643\u0634\u0641 \u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0644 \u0628\u0627\u0644\u0630\u0643\u0627\u0621 \u0627\u0644\u0627\u0635\u0637\u0646\u0627\u0639\u064a \u0645\u0639 \u0627\u0644\u062a\u0639\u0631\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0646\u0645\u0627\u0637",
-  },
-  {
-    icon: Lock,
-    color: "bg-orange-500/10 text-orange-500",
-    titleEn: "Secure Escrow",
-    titleAr: "\u0627\u0644\u0636\u0645\u0627\u0646 \u0627\u0644\u0622\u0645\u0646",
-    descEn: "Safe P2P trading with multi-signature support and automatic dispute resolution",
-    descAr: "\u062a\u062f\u0627\u0648\u0644 \u0622\u0645\u0646 \u0645\u0639 \u062f\u0639\u0645 \u0627\u0644\u062a\u0648\u0642\u064a\u0639 \u0627\u0644\u0645\u062a\u0639\u062f\u062f \u0648\u062d\u0644 \u0627\u0644\u0646\u0632\u0627\u0639\u0627\u062a",
-  },
-  {
-    icon: BarChart3,
-    color: "bg-cyan-500/10 text-cyan-500",
-    titleEn: "Risk Dashboard",
-    titleAr: "\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062e\u0627\u0637\u0631",
-    descEn: "Comprehensive risk scoring and analytics across all supported blockchain networks",
-    descAr: "\u062a\u0642\u064a\u064a\u0645 \u0634\u0627\u0645\u0644 \u0644\u0644\u0645\u062e\u0627\u0637\u0631 \u0639\u0628\u0631 \u062c\u0645\u064a\u0639 \u0634\u0628\u0643\u0627\u062a \u0627\u0644\u0628\u0644\u0648\u0643\u062a\u0634\u064a\u0646",
-  },
-  {
-    icon: Zap,
-    color: "bg-yellow-500/10 text-yellow-500",
-    titleEn: "Real-time Alerts",
-    titleAr: "\u062a\u0646\u0628\u064a\u0647\u0627\u062a \u0641\u0648\u0631\u064a\u0629",
-    descEn: "Instant notifications for threats, suspicious transactions, and security events",
-    descAr: "\u0625\u0634\u0639\u0627\u0631\u0627\u062a \u0641\u0648\u0631\u064a\u0629 \u0644\u0644\u062a\u0647\u062f\u064a\u062f\u0627\u062a \u0648\u0627\u0644\u0645\u0639\u0627\u0645\u0644\u0627\u062a \u0627\u0644\u0645\u0634\u0628\u0648\u0647\u0629",
-  },
-]
+} as const
 
-const networks = [
-  { name: "Ethereum", color: "bg-blue-500" },
-  { name: "Bitcoin", color: "bg-orange-500" },
-  { name: "Polygon", color: "bg-purple-500" },
-  { name: "Arbitrum", color: "bg-cyan-500" },
-  { name: "Optimism", color: "bg-red-500" },
-  { name: "zkSync", color: "bg-indigo-500" },
-]
-
-const stats = [
-  { value: "125K+", labelEn: "Wallets Checked", labelAr: "\u0645\u062d\u0641\u0638\u0629 \u062a\u0645 \u0641\u062d\u0635\u0647\u0627" },
-  { value: "8.5K+", labelEn: "Scams Detected", labelAr: "\u0627\u062d\u062a\u064a\u0627\u0644 \u0645\u0643\u062a\u0634\u0641" },
-  { value: "$42M+", labelEn: "Value Protected", labelAr: "\u0642\u064a\u0645\u0629 \u0645\u062d\u0645\u064a\u0629" },
-  { value: "1.2K+", labelEn: "Active Users", labelAr: "\u0645\u0633\u062a\u062e\u062f\u0645 \u0646\u0634\u0637" },
-]
+type ScanResult = {
+  isScam?: boolean
+  riskScore?: number
+  reportCount?: number
+  warning?: string
+}
 
 export default function HomePage() {
-  const { t, locale, setLocale } = useI18n()
+  const { locale, setLocale } = useI18n()
   const { isAuthenticated } = useAuth()
-  const { theme, setTheme } = useTheme()
+  const text = copy[locale]
+  const [address, setAddress] = useState("")
+  const [network, setNetwork] = useState("ethereum")
+  const [result, setResult] = useState<ScanResult | null>(null)
+  const [error, setError] = useState("")
+  const [loading, setLoading] = useState(false)
+
+  async function scan(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    setLoading(true)
+    setError("")
+    setResult(null)
+
+    try {
+      const response = await fetch("/api/wallet/scam-check", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ address: address.trim(), network }),
+      })
+      const data = await response.json()
+      if (!response.ok) throw new Error(data.error || "Security check failed")
+      setResult({
+        isScam: Boolean(data.isScam ?? data.is_scam),
+        riskScore: typeof data.riskScore === "number" ? data.riskScore : data.risk_score,
+        reportCount: typeof data.reportCount === "number" ? data.reportCount : data.report_count,
+        warning: data.warning,
+      })
+    } catch (scanError) {
+      setError(scanError instanceof Error ? scanError.message : "Security check failed")
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-50 border-b border-border bg-card/80 backdrop-blur-sm">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white font-bold text-sm">
-              U7
-            </div>
-            <span className="text-lg font-bold tracking-tight">UAE7Guard</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <button
-              onClick={() => setLocale(locale === "en" ? "ar" : "en")}
-              className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
-              <Globe className="h-4 w-4" />
-              {locale === "en" ? "AR" : "EN"}
-            </button>
-            <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="rounded-lg p-2 text-muted-foreground hover:bg-accent hover:text-foreground"
-            >
-              {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-            </button>
-            <Link
-              href={isAuthenticated ? "/dashboard" : "/login"}
-              className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-700"
-            >
-              {isAuthenticated ? t.nav.dashboard : t.landing.getStarted}
-            </Link>
+    <main className="min-h-screen bg-[#07110d] text-[#eef7f1]" dir={locale === "ar" ? "rtl" : "ltr"}>
+      <header className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-5 sm:px-10 lg:px-16">
+        <Link href="/" className="flex items-center gap-3" aria-label="UAE7Guard home">
+          <ShieldCheck className="h-8 w-8 text-[#9cc8ad]" strokeWidth={1.6} />
+          <span className="text-lg font-semibold tracking-[-0.02em]">UAE7Guard</span>
+        </Link>
+        <div className="flex items-center gap-3 sm:gap-6">
+          <button
+            type="button"
+            onClick={() => setLocale(locale === "en" ? "ar" : "en")}
+            className="flex items-center gap-2 text-sm text-[#a9b9af] transition-colors hover:text-white"
+            aria-label={locale === "en" ? "Switch to Arabic" : "Switch to English"}
+          >
+            <Globe2 className="h-4 w-4" />
+            {locale === "en" ? "العربية" : "English"}
+          </button>
+          <Link
+            href={isAuthenticated ? "/dashboard" : "/login"}
+            className="bg-[#d9eadf] px-4 py-2.5 text-sm font-semibold text-[#07110d] transition-colors hover:bg-white sm:px-5"
+          >
+            {text.navAction}
+          </Link>
+        </div>
+      </header>
+
+      <section className="mx-auto flex min-h-[calc(100svh-5rem)] max-w-[1440px] flex-col justify-center gap-12 px-5 pb-16 pt-8 sm:px-10 lg:px-16">
+        <div className="grid items-end gap-8 lg:grid-cols-[1.35fr_0.65fr]">
+          <h1 className="max-w-5xl text-5xl font-semibold leading-[0.98] tracking-[-0.055em] sm:text-7xl lg:text-[5.6rem]">
+            {text.title}
+          </h1>
+          <div className="max-w-xl lg:pb-1">
+            <p className="text-lg leading-8 text-[#a9b9af]">{text.intro}</p>
+            <p className="mt-5 text-sm leading-6 text-[#8fa098]">{text.networks}</p>
           </div>
         </div>
-      </nav>
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-emerald-500/5 to-transparent" />
-        <div className="absolute top-20 start-1/4 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
-        <div className="absolute top-40 end-1/4 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl" />
-
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:py-40">
-          <div className="mx-auto max-w-3xl text-center">
-            {/* UAE badge */}
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-4 py-1.5 text-sm text-emerald-500">
-              <Shield className="h-4 w-4" />
-              {t.landing.uaeRegulated}
+        <div className="relative w-full bg-[#0c1b14] p-5 sm:p-8">
+          <div className="absolute inset-y-0 start-0 w-1 bg-[#799f87]" aria-hidden="true" />
+          <div className="mb-9 flex items-start justify-between gap-6">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-[-0.03em]">{text.scannerTitle}</h2>
+              <p className="mt-2 text-sm text-[#82958a]">{text.scannerNote}</p>
             </div>
-
-            <h1 className="text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
-              {t.landing.hero}
-            </h1>
-            <p className="mt-6 text-lg text-muted-foreground sm:text-xl">
-              {t.landing.heroSubtitle}
-            </p>
-
-            {/* CTA buttons */}
-            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <Link
-                href={isAuthenticated ? "/dashboard" : "/login"}
-                className="flex items-center gap-2 rounded-lg bg-emerald-600 px-8 py-3 text-base font-medium text-white hover:bg-emerald-700 transition-colors"
-              >
-                {t.landing.getStarted}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="#features"
-                className="flex items-center gap-2 rounded-lg border border-border px-8 py-3 text-base font-medium hover:bg-accent transition-colors"
-              >
-                {t.landing.learnMore}
-              </Link>
-            </div>
-
-            {/* Supported Networks */}
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
-              {networks.map((n) => (
-                <span
-                  key={n.name}
-                  className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-xs text-muted-foreground"
-                >
-                  <div className={`h-2 w-2 rounded-full ${n.color}`} />
-                  {n.name}
-                </span>
-              ))}
-            </div>
+            <Radar className="h-7 w-7 shrink-0 text-[#9cc8ad]" strokeWidth={1.5} />
           </div>
-        </div>
-      </section>
 
-      {/* Stats Section */}
-      <section className="border-y border-border bg-card/50">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
-            {stats.map((stat) => (
-              <div key={stat.value} className="text-center">
-                <p className="text-3xl font-bold text-emerald-500">{stat.value}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {locale === "ar" ? stat.labelAr : stat.labelEn}
-                </p>
+          <form onSubmit={scan} className="grid items-end gap-5 lg:grid-cols-[minmax(0,2fr)_minmax(12rem,0.7fr)_minmax(14rem,0.8fr)]">
+            <div className="min-w-0">
+              <label htmlFor="wallet-address" className="mb-2 block text-sm text-[#c2d0c7]">{text.address}</label>
+              <input
+                id="wallet-address"
+                value={address}
+                onChange={(event) => setAddress(event.target.value)}
+                placeholder={text.addressPlaceholder}
+                required
+                autoComplete="off"
+                className="h-14 w-full bg-[#07110d] px-4 text-base text-white outline-none ring-1 ring-[#26392f] transition focus:ring-[#8eb59c]"
+              />
+            </div>
+            <div>
+              <label htmlFor="network" className="mb-2 block text-sm text-[#c2d0c7]">{text.network}</label>
+              <select
+                id="network"
+                value={network}
+                onChange={(event) => setNetwork(event.target.value)}
+                className="h-14 w-full bg-[#07110d] px-4 text-white outline-none ring-1 ring-[#26392f] focus:ring-[#8eb59c]"
+              >
+                <option value="ethereum">Ethereum</option>
+                <option value="bitcoin">Bitcoin</option>
+                <option value="polygon">Polygon</option>
+                <option value="arbitrum">Arbitrum</option>
+                <option value="optimism">Optimism</option>
+                <option value="zksync">zkSync</option>
+              </select>
+            </div>
+            <button
+              type="submit"
+              disabled={loading || !address.trim()}
+              className="flex h-14 w-full items-center justify-center gap-3 bg-[#d9eadf] px-5 font-semibold text-[#07110d] transition-colors hover:bg-white disabled:cursor-not-allowed disabled:bg-[#53645a] disabled:text-[#9aa79f]"
+            >
+              <Search className="h-5 w-5" />
+              {loading ? text.scanning : text.scan}
+            </button>
+          </form>
+
+          {error && <p role="alert" className="mt-5 bg-[#321615] px-4 py-3 text-sm text-[#ffc8c1]">{error}</p>}
+          {result && (
+            <div aria-live="polite" className="mt-5 bg-[#07110d] p-5">
+              <p className={`font-semibold ${result.isScam ? "text-[#ffaaa1]" : "text-[#a9d7b8]"}`}>
+                {result.isScam ? text.risky : text.safe}
+              </p>
+              <div className="mt-3 flex flex-wrap gap-x-8 gap-y-2 text-sm text-[#a9b9af]">
+                {typeof result.reportCount === "number" && <span>{result.reportCount} {text.reports}</span>}
+                {typeof result.riskScore === "number" && <span>{result.riskScore}/100 {text.score}</span>}
               </div>
-            ))}
-          </div>
+              {result.warning && <p className="mt-3 text-sm text-[#d7c79f]">{result.warning}</p>}
+            </div>
+          )}
         </div>
       </section>
 
-      {/* Features Section */}
-      <section id="features" className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold">{t.landing.features}</h2>
-          <p className="mt-4 text-muted-foreground">
-            {locale === "ar"
-              ? "\u062d\u0645\u0627\u064a\u0629 \u0634\u0627\u0645\u0644\u0629 \u0644\u0623\u0635\u0648\u0644\u0643 \u0627\u0644\u0631\u0642\u0645\u064a\u0629 \u0641\u064a \u0627\u0644\u0625\u0645\u0627\u0631\u0627\u062a"
-              : "Comprehensive protection for your digital assets in the UAE"}
-          </p>
-        </div>
-
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => {
-            const Icon = feature.icon
+      <section className="bg-[#dce8df] text-[#102019]">
+        <div className="mx-auto grid max-w-[1440px] gap-12 px-5 py-20 sm:px-10 lg:grid-cols-3 lg:px-16 lg:py-28">
+          {[
+            [ShieldCheck, text.sources, text.sourceCopy],
+            [Radar, text.monitoring, text.monitoringCopy],
+            [LockKeyhole, text.escrow, text.escrowCopy],
+          ].map(([Icon, title, description]) => {
+            const FeatureIcon = Icon as typeof ShieldCheck
             return (
-              <div
-                key={feature.titleEn}
-                className="group rounded-xl border border-border bg-card p-6 transition-all hover:border-emerald-500/30 hover:shadow-lg"
-              >
-                <div className={`inline-flex rounded-lg p-2.5 ${feature.color}`}>
-                  <Icon className="h-6 w-6" />
-                </div>
-                <h3 className="mt-4 text-lg font-semibold">
-                  {locale === "ar" ? feature.titleAr : feature.titleEn}
-                </h3>
-                <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
-                  {locale === "ar" ? feature.descAr : feature.descEn}
-                </p>
-              </div>
+              <article key={String(title)} className="max-w-sm">
+                <FeatureIcon className="h-7 w-7 text-[#466a55]" strokeWidth={1.5} />
+                <h2 className="mt-8 text-2xl font-semibold tracking-[-0.03em]">{String(title)}</h2>
+                <p className="mt-4 leading-7 text-[#496056]">{String(description)}</p>
+              </article>
             )
           })}
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="border-t border-border">
-        <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
-          <div className="rounded-2xl bg-gradient-to-br from-emerald-600/20 to-blue-600/20 border border-emerald-500/20 p-12 text-center">
-            <Shield className="mx-auto h-12 w-12 text-emerald-500" />
-            <h2 className="mt-6 text-3xl font-bold">
-              {locale === "ar"
-                ? "\u0627\u0628\u062f\u0623 \u062d\u0645\u0627\u064a\u0629 \u0623\u0635\u0648\u0644\u0643 \u0627\u0644\u064a\u0648\u0645"
-                : "Start Protecting Your Assets Today"}
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              {t.landing.trustedBy}
-            </p>
-            <div className="mt-8">
-              <Link
-                href={isAuthenticated ? "/dashboard" : "/login"}
-                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-8 py-3 text-base font-medium text-white hover:bg-emerald-700 transition-colors"
-              >
-                {t.landing.getStarted}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
+      <section className="bg-[#102019] px-5 py-24 sm:px-10 lg:px-16 lg:py-32">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start gap-10 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-3xl">
+            <h2 className="text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">{text.evidence}</h2>
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-[#a9b9af]">{text.evidenceCopy}</p>
           </div>
+          <Link href={isAuthenticated ? "/dashboard" : "/login"} className="flex items-center gap-3 text-lg font-semibold text-[#d9eadf] transition-colors hover:text-white">
+            {text.dashboard}
+            <ArrowUpRight className="h-5 w-5" />
+          </Link>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t border-border bg-card/50">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-600 text-white font-bold text-xs">
-                U7
-              </div>
-              <span className="text-sm font-medium">UAE7Guard</span>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              {locale === "ar"
-                ? "\u00a9 2024 UAE7Guard. \u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629."
-                : "\u00a9 2024 UAE7Guard. All rights reserved."}
-            </p>
-          </div>
+      <footer className="bg-[#07110d] px-5 py-8 text-sm text-[#82958a] sm:px-10 lg:px-16">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <span>© {new Date().getFullYear()} UAE7Guard</span>
+          <span>{text.privacy}</span>
         </div>
       </footer>
-    </div>
+    </main>
   )
 }

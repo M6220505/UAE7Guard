@@ -31,7 +31,7 @@ function checkRateLimit(ip: string, limit: number = 100, windowMs: number = 6000
   return true
 }
 
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Get client IP

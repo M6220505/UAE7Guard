@@ -86,7 +86,7 @@
 
 /* ====== RTL Support ====== */
 [dir="rtl"] {
-  font-family: "Noto Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  font-family: Tahoma, Arial, system-ui, sans-serif;
 }
 
 [dir="rtl"] .space-x-1 > :not([hidden]) ~ :not([hidden]),
