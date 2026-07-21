@@ -129,6 +129,40 @@ function getRiskBorderColor(level: RiskLevel): string {
   }
 }
 
+function RiskGauge({
+  level,
+  totalReports,
+  label,
+}: {
+  level: RiskLevel
+  totalReports: number
+  label: string
+}) {
+  const progress = { safe: 25, suspicious: 50, dangerous: 75, critical: 100 }[level]
+  const color = {
+    safe: "#10b981",
+    suspicious: "#eab308",
+    dangerous: "#f97316",
+    critical: "#ef4444",
+  }[level]
+
+  return (
+    <div
+      role="img"
+      aria-label={`${label}. ${totalReports} source reports.`}
+      className="relative flex h-32 w-32 flex-shrink-0 items-center justify-center rounded-full"
+      style={{ background: `conic-gradient(${color} ${progress * 3.6}deg, hsl(var(--muted)) 0deg)` }}
+    >
+      <div className="flex h-[6.75rem] w-[6.75rem] flex-col items-center justify-center rounded-full bg-card text-center">
+        <span className={`text-2xl font-bold ${getRiskColor(level)}`}>{label}</span>
+        <span className="mt-1 text-[10px] text-muted-foreground">
+          {totalReports} SOURCE {totalReports === 1 ? "REPORT" : "REPORTS"}
+        </span>
+      </div>
+    </div>
+  )
+}
+
 function getRiskLabel(level: RiskLevel, t: ReturnType<typeof useI18n>["t"]): string {
   switch (level) {
     case "safe":
@@ -379,12 +413,11 @@ export default function ScamCheckerPage() {
                 </h3>
               </div>
               <div className="flex items-center gap-6">
-                <div className="flex h-28 w-28 flex-shrink-0 flex-col items-center justify-center rounded-lg bg-muted">
-                  <span className={`text-3xl font-bold ${getRiskColor(result.riskLevel)}`}>
-                    {result.totalReports}
-                  </span>
-                  <span className="text-[10px] text-muted-foreground">SOURCE REPORTS</span>
-                </div>
+                <RiskGauge
+                  level={result.riskLevel}
+                  totalReports={result.totalReports}
+                  label={getRiskLabel(result.riskLevel, t)}
+                />
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
                     <div className={`h-3 w-3 rounded-full ${getRiskBgColor(result.riskLevel)}`} />
@@ -598,10 +631,10 @@ export default function ScamCheckerPage() {
             <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-purple-500/10">
               <AlertTriangle className="h-5 w-5 text-purple-500" />
             </div>
-            <h3 className="mb-1 text-sm font-semibold">Risk Scoring</h3>
+            <h3 className="mb-1 text-sm font-semibold">Evidence-based Risk Band</h3>
             <p className="text-xs text-muted-foreground">
-              Our scoring system rates addresses from 0-100 across four risk levels: Safe,
-              Suspicious, Dangerous, and Critical, so you know exactly what you are dealing with.
+              The circular gauge shows the risk band returned by connected intelligence sources:
+              Safe, Suspicious, Dangerous, or Critical. It does not invent a numeric score.
             </p>
           </div>
         </div>

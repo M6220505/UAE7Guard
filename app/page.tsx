@@ -33,6 +33,10 @@ const copy = {
     evidenceCopy: "Every result identifies what was found, where it came from, and when the check ran. If a source is unavailable, UAE7Guard says so.",
     dashboard: "Enter dashboard",
     privacy: "UAE7Guard does not ask for seed phrases or private keys.",
+    statNetworks: "supported networks",
+    statSources: "abuse intelligence sources",
+    statLanguages: "Arabic and English",
+    statModules: "security modules",
   },
   ar: {
     navAction: "افتح منصة الحماية",
@@ -60,6 +64,10 @@ const copy = {
     evidenceCopy: "كل نتيجة توضح ما تم العثور عليه ومصدره ووقت الفحص. وإذا تعذر الوصول إلى مصدر، يذكر UAE7Guard ذلك بوضوح.",
     dashboard: "ادخل لوحة التحكم",
     privacy: "لن يطلب UAE7Guard العبارة السرية أو المفتاح الخاص.",
+    statNetworks: "شبكات مدعومة",
+    statSources: "مصادر معلومات الاحتيال",
+    statLanguages: "العربية والإنجليزية",
+    statModules: "وحدات حماية",
   },
 } as const
 
@@ -206,6 +214,22 @@ export default function HomePage() {
               {result.warning && <p className="mt-3 text-sm text-[#d7c79f]">{result.warning}</p>}
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="bg-[#0c1b14] text-[#eef7f1]" aria-label={locale === "ar" ? "إحصائيات المنصة" : "Platform statistics"}>
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-8 gap-y-10 px-5 py-12 sm:px-10 lg:grid-cols-4 lg:px-16">
+          {[
+            ["6", text.statNetworks],
+            ["3", text.statSources],
+            ["2", text.statLanguages],
+            ["8", text.statModules],
+          ].map(([value, label]) => (
+            <div key={label}>
+              <p className="text-4xl font-semibold tracking-[-0.04em] text-[#d9eadf]">{value}</p>
+              <p className="mt-2 max-w-[12rem] text-sm leading-6 text-[#8fa098]">{label}</p>
+            </div>
+          ))}
         </div>
       </section>
 
