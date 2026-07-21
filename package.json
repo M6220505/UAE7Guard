@@ -10,7 +10,7 @@
     "web:dev": "next dev --webpack",
     "web:build": "next build --webpack",
     "web:start": "node .next/standalone/server.js",
-    "sites:build": "npm run web:build && opennextjs-cloudflare build --skipNextBuild",
+    "sites:build": "node scripts/patch-next-cloudflare.mjs && npm run web:build && opennextjs-cloudflare build --skipNextBuild",
     "check": "tsc",
     "check-env": "tsx scripts/check-env-config.ts",
     "db:push": "drizzle-kit push",
