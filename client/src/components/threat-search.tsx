@@ -197,7 +197,7 @@ export function ThreatSearch({ compact = false }: ThreatSearchProps) {
         "A clean result does NOT guarantee an address is safe",
         "Risk indicators do NOT prove an address is malicious",
         "You should always verify independently and consult official UAE authorities",
-        "UAE7Guard is not responsible for your financial decisions",
+        "7GuardX is not responsible for your financial decisions",
         "This tool is for educational and informational purposes ONLY"
       ],
       action: "I Understand - Show Results"
@@ -211,7 +211,7 @@ export function ThreatSearch({ compact = false }: ThreatSearchProps) {
         "النتيجة النظيفة لا تضمن أن العنوان آمن",
         "مؤشرات الخطر لا تثبت أن العنوان خبيث",
         "يجب عليك دائماً التحقق بشكل مستقل واستشارة السلطات الإماراتية الرسمية",
-        "UAE7Guard غير مسؤول عن قراراتك المالية",
+        "7GuardX غير مسؤول عن قراراتك المالية",
         "هذه الأداة لأغراض تعليمية وإعلامية فقط"
       ],
       action: "أفهم - عرض النتائج"
@@ -219,8 +219,8 @@ export function ThreatSearch({ compact = false }: ThreatSearchProps) {
   };
 
   const disclaimerText = {
-    en: "Disclaimer: Information provided by UAE7Guard is based on community reports and experimental analytical tools. The platform does not provide financial advice and is not responsible for the accuracy of individual reports. Please always consult official UAE authorities before making any major financial decisions.",
-    ar: "إخلاء مسؤولية: المعلومات المقدمة عبر UAE7Guard هي نتاج بلاغات مجتمعية وأدوات تحليلية تجريبية. المنصة لا تقدم استشارات مالية ولا تتحمل مسؤولية دقة البلاغات الفردية. يرجى دائماً مراجعة الجهات الرسمية في الإمارات قبل اتخاذ أي قرار مالي ضخم."
+    en: "Disclaimer: Information provided by 7GuardX is based on community reports and experimental analytical tools. The platform does not provide financial advice and is not responsible for the accuracy of individual reports. Please always consult official UAE authorities before making any major financial decisions.",
+    ar: "إخلاء مسؤولية: المعلومات المقدمة عبر 7GuardX هي نتاج بلاغات مجتمعية وأدوات تحليلية تجريبية. المنصة لا تقدم استشارات مالية ولا تتحمل مسؤولية دقة البلاغات الفردية. يرجى دائماً مراجعة الجهات الرسمية في الإمارات قبل اتخاذ أي قرار مالي ضخم."
   };
 
   return (

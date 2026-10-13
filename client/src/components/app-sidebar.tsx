@@ -77,12 +77,12 @@ export function AppSidebar() {
           <div className="h-16 w-16 rounded-xl overflow-hidden bg-[#1a1f2e] flex items-center justify-center flex-shrink-0">
             <img 
               src="/logo.png" 
-              alt="UAE7Guard" 
+              alt="7GuardX" 
               className="h-full w-full object-cover"
             />
           </div>
           <div>
-            <span className="text-lg font-bold tracking-tight">UAE7Guard</span>
+            <span className="text-lg font-bold tracking-tight">7GuardX</span>
             <p className="text-xs text-muted-foreground">Sovereign Intelligence</p>
           </div>
         </Link>

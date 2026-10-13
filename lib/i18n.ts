@@ -232,7 +232,7 @@ export const translations: Record<Locale, Translations> = {
     },
     dashboard: {
       title: "Dashboard",
-      subtitle: "UAE7Guard Security Overview",
+      subtitle: "7GuardX Security Overview",
       walletsChecked: "Wallets Checked",
       scamsDetected: "Scams Detected",
       valueProtected: "Value Protected",
@@ -411,7 +411,7 @@ export const translations: Record<Locale, Translations> = {
     },
     dashboard: {
       title: "\u0644\u0648\u062d\u0629 \u0627\u0644\u062a\u062d\u0643\u0645",
-      subtitle: "\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629 \u0639\u0644\u0649 \u0623\u0645\u0627\u0646 UAE7Guard",
+      subtitle: "\u0646\u0638\u0631\u0629 \u0639\u0627\u0645\u0629 \u0639\u0644\u0649 \u0623\u0645\u0627\u0646 7GuardX",
       walletsChecked: "\u0627\u0644\u0645\u062d\u0627\u0641\u0638 \u0627\u0644\u0645\u0641\u062d\u0648\u0635\u0629",
       scamsDetected: "\u0627\u0644\u0627\u062d\u062a\u064a\u0627\u0644\u0627\u062a \u0627\u0644\u0645\u0643\u062a\u0634\u0641\u0629",
       valueProtected: "\u0627\u0644\u0642\u064a\u0645\u0629 \u0627\u0644\u0645\u062d\u0645\u064a\u0629",

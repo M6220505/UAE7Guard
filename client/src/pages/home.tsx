@@ -119,11 +119,11 @@ export default function Home() {
           <div className="h-16 w-16 rounded-xl overflow-hidden bg-[#1a1f2e] flex items-center justify-center flex-shrink-0">
             <img 
               src="/logo.png" 
-              alt="UAE7Guard" 
+              alt="7GuardX" 
               className="h-full w-full object-cover"
             />
           </div>
-          <span className="text-lg font-bold tracking-tight">UAE7Guard</span>
+          <span className="text-lg font-bold tracking-tight">7GuardX</span>
         </div>
         <nav className="flex flex-col gap-1 p-4">
           {sidebarItems.map((item) => {
@@ -189,11 +189,11 @@ export default function Home() {
                     <div className="h-16 w-16 rounded-xl overflow-hidden bg-[#1a1f2e] flex items-center justify-center flex-shrink-0">
                       <img 
                         src="/logo.png" 
-                        alt="UAE7Guard" 
+                        alt="7GuardX" 
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <span className="text-lg font-bold tracking-tight">UAE7Guard</span>
+                    <span className="text-lg font-bold tracking-tight">7GuardX</span>
                   </div>
                   <nav className="flex flex-col gap-1">
                     {sidebarItems.map((item) => {
@@ -247,11 +247,11 @@ export default function Home() {
                 <div className="h-12 w-12 rounded-lg overflow-hidden bg-[#1a1f2e] flex items-center justify-center flex-shrink-0">
                   <img 
                     src="/logo.png" 
-                    alt="UAE7Guard" 
+                    alt="7GuardX" 
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <span className="text-lg font-bold tracking-tight">UAE7Guard</span>
+                <span className="text-lg font-bold tracking-tight">7GuardX</span>
               </div>
             </div>
             <div className="hidden md:block" />
@@ -458,8 +458,8 @@ export default function Home() {
               </h3>
               <p className="mt-1 text-sm text-amber-800/80 dark:text-amber-200/80" data-testid="text-disclaimer-content">
                 {language === "en" 
-                  ? "UAE7Guard is for educational and informational purposes only. This is NOT financial, legal, or investment advice. Always verify information independently and consult qualified professionals before making any financial decisions. We are not responsible for any losses resulting from the use of this information."
-                  : "UAE7Guard للأغراض التعليمية والمعلوماتية فقط. هذه ليست نصيحة مالية أو قانونية أو استثمارية. تحقق دائماً من المعلومات بشكل مستقل واستشر المتخصصين المؤهلين قبل اتخاذ أي قرارات مالية. نحن غير مسؤولين عن أي خسائر ناتجة عن استخدام هذه المعلومات."}
+                  ? "7GuardX is for educational and informational purposes only. This is NOT financial, legal, or investment advice. Always verify information independently and consult qualified professionals before making any financial decisions. We are not responsible for any losses resulting from the use of this information."
+                  : "7GuardX للأغراض التعليمية والمعلوماتية فقط. هذه ليست نصيحة مالية أو قانونية أو استثمارية. تحقق دائماً من المعلومات بشكل مستقل واستشر المتخصصين المؤهلين قبل اتخاذ أي قرارات مالية. نحن غير مسؤولين عن أي خسائر ناتجة عن استخدام هذه المعلومات."}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Link href="/privacy">
@@ -482,7 +482,7 @@ export default function Home() {
         <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 text-center sm:flex-row sm:text-left">
           <div className="flex items-center gap-2">
             <Shield className="h-5 w-5 text-primary" />
-            <span className="font-semibold">UAE7Guard</span>
+            <span className="font-semibold">7GuardX</span>
           </div>
           <div className="flex flex-col items-center gap-1 sm:items-end">
             <p className="text-sm text-muted-foreground">

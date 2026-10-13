@@ -57,7 +57,7 @@ checkEnvVar('DATABASE_URL', true, (value) => {
 
 // Check SESSION_SECRET
 checkEnvVar('SESSION_SECRET', true, (value) => {
-  if (value === 'uae7guard-dev-secret-key-change-in-production') {
+  if (value === '7guardx-dev-secret-key-change-in-production') {
     return {
       valid: false,
       issue: '⚠️  Using default SESSION_SECRET. Generate a secure one: openssl rand -base64 32',
@@ -123,7 +123,7 @@ if (hasErrors) {
   console.log('');
   console.log('3. Update Vercel Environment Variables:');
   console.log('   - Go to https://vercel.com/dashboard');
-  console.log('   - Select UAE7Guard project → Settings → Environment Variables');
+  console.log('   - Select 7GuardX project → Settings → Environment Variables');
   console.log('   - Update DATABASE_URL and SESSION_SECRET');
   console.log('   - Redeploy: Deployments → click "..." → Redeploy');
   console.log('');

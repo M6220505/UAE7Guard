@@ -1,5 +1,5 @@
 /**
- * Email Service for UAE7Guard
+ * Email Service for 7GuardX
  * Supports Gmail SMTP and SendGrid
  */
 
@@ -24,9 +24,9 @@ const EMAIL_CONFIG = {
       pass: process.env.SMTP_PASSWORD || '',
     },
   },
-  from: process.env.EMAIL_FROM || 'noreply@uae7guard.com',
-  support: process.env.EMAIL_SUPPORT || 'support@uae7guard.com',
-  admin: process.env.EMAIL_ADMIN || 'admin@uae7guard.com',
+  from: process.env.EMAIL_FROM || 'noreply@7guardx.com',
+  support: process.env.EMAIL_SUPPORT || 'support@7guardx.com',
+  admin: process.env.EMAIL_ADMIN || 'admin@7guardx.com',
 };
 
 // Create transporter
@@ -47,7 +47,7 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
     const transport = getTransporter();
     
     await transport.sendMail({
-      from: `UAE7Guard <${EMAIL_CONFIG.from}>`,
+      from: `7GuardX <${EMAIL_CONFIG.from}>`,
       to: options.to,
       subject: options.subject,
       html: options.html,
@@ -66,7 +66,7 @@ export async function sendEmail(options: EmailOptions): Promise<boolean> {
  * Send welcome email
  */
 export async function sendWelcomeEmail(to: string, name: string): Promise<boolean> {
-  const subject = 'Welcome to UAE7Guard! 🛡️';
+  const subject = 'Welcome to 7GuardX! 🛡️';
   const html = `
 <!DOCTYPE html>
 <html>
@@ -83,11 +83,11 @@ export async function sendWelcomeEmail(to: string, name: string): Promise<boolea
 <body>
   <div class="container">
     <div class="header">
-      <h1>🛡️ Welcome to UAE7Guard!</h1>
+      <h1>🛡️ Welcome to 7GuardX!</h1>
     </div>
     <div class="content">
       <h2>Hi ${name},</h2>
-      <p>Welcome to UAE7Guard - your trusted partner in crypto security! 🎉</p>
+      <p>Welcome to 7GuardX - your trusted partner in crypto security! 🎉</p>
       
       <p>You now have access to:</p>
       <ul>
@@ -98,7 +98,7 @@ export async function sendWelcomeEmail(to: string, name: string): Promise<boolea
       </ul>
       
       <p style="text-align: center;">
-        <a href="https://uae7guard.com/dashboard" class="button">Go to Dashboard →</a>
+        <a href="https://7guardx.com/dashboard" class="button">Go to Dashboard →</a>
       </p>
       
       <p><strong>Next Steps:</strong></p>
@@ -110,11 +110,11 @@ export async function sendWelcomeEmail(to: string, name: string): Promise<boolea
       
       <p>Need help? Reply to this email or contact <a href="mailto:${EMAIL_CONFIG.support}">${EMAIL_CONFIG.support}</a></p>
       
-      <p>Stay safe,<br><strong>The UAE7Guard Team</strong></p>
+      <p>Stay safe,<br><strong>The 7GuardX Team</strong></p>
     </div>
     <div class="footer">
-      <p>UAE7Guard - Enterprise Crypto Fraud Detection</p>
-      <p>🌐 <a href="https://uae7guard.com">uae7guard.com</a></p>
+      <p>7GuardX - Enterprise Crypto Fraud Detection</p>
+      <p>🌐 <a href="https://7guardx.com">7guardx.com</a></p>
     </div>
   </div>
 </body>
@@ -131,8 +131,8 @@ export async function sendPasswordResetEmail(
   to: string,
   resetToken: string
 ): Promise<boolean> {
-  const resetUrl = `https://uae7guard.com/reset-password?token=${resetToken}`;
-  const subject = 'Reset Your UAE7Guard Password';
+  const resetUrl = `https://7guardx.com/reset-password?token=${resetToken}`;
+  const subject = 'Reset Your 7GuardX Password';
   const html = `
 <!DOCTYPE html>
 <html>
@@ -149,7 +149,7 @@ export async function sendPasswordResetEmail(
   <div class="container">
     <div class="content">
       <h2>🔐 Reset Your Password</h2>
-      <p>We received a request to reset your UAE7Guard password.</p>
+      <p>We received a request to reset your 7GuardX password.</p>
       
       <p style="text-align: center;">
         <a href="${resetUrl}" class="button">Reset Password →</a>
@@ -166,7 +166,7 @@ export async function sendPasswordResetEmail(
       
       <p>Need help? Contact <a href="mailto:${EMAIL_CONFIG.support}">${EMAIL_CONFIG.support}</a></p>
       
-      <p>Best regards,<br><strong>UAE7Guard Security Team</strong></p>
+      <p>Best regards,<br><strong>7GuardX Security Team</strong></p>
     </div>
   </div>
 </body>
@@ -221,10 +221,10 @@ export async function sendScamAlertEmail(
     </ul>
     
     <p style="text-align: center;">
-      <a href="https://uae7guard.com/verification?address=${address}" class="button">View Details →</a>
+      <a href="https://7guardx.com/verification?address=${address}" class="button">View Details →</a>
     </p>
     
-    <p>Stay vigilant,<br><strong>UAE7Guard Security Team</strong></p>
+    <p>Stay vigilant,<br><strong>7GuardX Security Team</strong></p>
   </div>
 </body>
 </html>
@@ -275,9 +275,9 @@ export async function sendSubscriptionEmail(
       <li>✅ Priority support</li>
     </ul>
     
-    <p>Manage your subscription: <a href="https://uae7guard.com/dashboard">Dashboard</a></p>
+    <p>Manage your subscription: <a href="https://7guardx.com/dashboard">Dashboard</a></p>
     
-    <p>Thank you for trusting UAE7Guard!<br><strong>The Team</strong></p>
+    <p>Thank you for trusting 7GuardX!<br><strong>The Team</strong></p>
   </div>
 </body>
 </html>

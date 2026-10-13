@@ -55,7 +55,7 @@ interface Translations {
   welcomeBack: string;
   signInToAccount: string;
   createAccount: string;
-  joinUAE7Guard: string;
+  join7GuardX: string;
   email: string;
   password: string;
   confirmPassword: string;
@@ -128,9 +128,9 @@ const translations: Record<Language, Translations> = {
 
     // Auth pages
     welcomeBack: "Welcome Back",
-    signInToAccount: "Sign in to your UAE7Guard account",
+    signInToAccount: "Sign in to your 7GuardX account",
     createAccount: "Create Account",
-    joinUAE7Guard: "Join UAE7Guard to protect your crypto investments",
+    join7GuardX: "Join 7GuardX to protect your crypto investments",
     email: "Email",
     password: "Password",
     confirmPassword: "Confirm Password",
@@ -201,9 +201,9 @@ const translations: Record<Language, Translations> = {
 
     // Auth pages
     welcomeBack: "مرحبًا بعودتك",
-    signInToAccount: "سجل الدخول إلى حسابك في UAE7Guard",
+    signInToAccount: "سجل الدخول إلى حسابك في 7GuardX",
     createAccount: "إنشاء حساب",
-    joinUAE7Guard: "انضم إلى UAE7Guard لحماية استثماراتك في العملات الرقمية",
+    join7GuardX: "انضم إلى 7GuardX لحماية استثماراتك في العملات الرقمية",
     email: "البريد الإلكتروني",
     password: "كلمة المرور",
     confirmPassword: "تأكيد كلمة المرور",

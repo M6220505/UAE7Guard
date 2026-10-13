@@ -61,7 +61,7 @@ export default function Signup() {
       queryClient.invalidateQueries({ queryKey: ["/api/auth/user"] });
       toast({
         title: "Account created!",
-        description: "Welcome to UAE7Guard. You are now logged in.",
+        description: "Welcome to 7GuardX. You are now logged in.",
       });
       setLocation("/dashboard");
     } catch (error: any) {
@@ -112,7 +112,7 @@ export default function Signup() {
           </div>
           <CardTitle className="text-2xl font-bold text-white">{t.createAccount}</CardTitle>
           <CardDescription className="text-zinc-400">
-            {t.joinUAE7Guard}
+            {t.join7GuardX}
           </CardDescription>
         </CardHeader>
         <CardContent>

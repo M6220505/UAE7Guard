@@ -59,7 +59,7 @@ export function AppSidebar() {
           U7
         </div>
         {!collapsed && (
-          <span className="text-lg font-bold tracking-tight">UAE7Guard</span>
+          <span className="text-lg font-bold tracking-tight">7GuardX</span>
         )}
       </div>
 

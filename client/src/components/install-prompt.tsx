@@ -67,7 +67,7 @@ export function InstallPrompt() {
 
   const translations = {
     en: {
-      title: "Install UAE7Guard",
+      title: "Install 7GuardX",
       description: "Add to your home screen for quick access",
       install: "Install App",
       iosTitle: "Install on iPhone/iPad",
@@ -78,7 +78,7 @@ export function InstallPrompt() {
       showInstructions: "How to Install"
     },
     ar: {
-      title: "تثبيت UAE7Guard",
+      title: "تثبيت 7GuardX",
       description: "أضفه إلى شاشتك الرئيسية للوصول السريع",
       install: "تثبيت التطبيق",
       iosTitle: "التثبيت على iPhone/iPad",

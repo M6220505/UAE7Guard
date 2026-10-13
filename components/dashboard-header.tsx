@@ -18,7 +18,7 @@ export function DashboardHeader() {
 
       {/* Title area - responsive */}
       <div className="hidden lg:block">
-        <h2 className="text-sm font-medium text-muted-foreground">UAE7Guard</h2>
+        <h2 className="text-sm font-medium text-muted-foreground">7GuardX</h2>
       </div>
 
       {/* Right side actions */}

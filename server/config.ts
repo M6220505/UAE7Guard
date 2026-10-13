@@ -1,5 +1,5 @@
 /**
- * UAE7Guard - Centralized Configuration
+ * 7GuardX - Centralized Configuration
  *
  * This file contains all application configuration settings loaded from
  * environment variables with validation and defaults.
@@ -68,7 +68,7 @@ export const config = {
   security: {
     sessionSecret: getOptionalEnv('SESSION_SECRET', 'dev-secret-change-in-production-' + Math.random().toString(36)),
     sessionMaxAge: getIntEnv('SESSION_MAX_AGE', 86400000), // 24 hours
-    sessionName: getOptionalEnv('SESSION_NAME', 'uae7guard.sid'),
+    sessionName: getOptionalEnv('SESSION_NAME', '7guardx.sid'),
     sessionSecure: getBooleanEnv('SESSION_SECURE', true),
     sessionSameSite: getOptionalEnv('SESSION_SAME_SITE', 'strict') as 'strict' | 'lax' | 'none',
     bcryptRounds: getIntEnv('BCRYPT_ROUNDS', 12),
@@ -90,15 +90,15 @@ export const config = {
   // CORS
   cors: {
     allowedOrigins: getOptionalEnv('CORS_ALLOWED_ORIGINS',
-      'https://uae7guard.com,capacitor://localhost,ionic://localhost,file://').split(','),
+      'https://7guardx.com,capacitor://localhost,ionic://localhost,file://').split(','),
     credentials: getBooleanEnv('CORS_CREDENTIALS', true),
   },
 
   // Email (SendGrid)
   email: {
     apiKey: getOptionalEnv('SENDGRID_API_KEY', ''),
-    fromEmail: getOptionalEnv('SENDGRID_FROM_EMAIL', 'noreply@uae7guard.com'),
-    fromName: getOptionalEnv('SENDGRID_FROM_NAME', 'UAE7Guard'),
+    fromEmail: getOptionalEnv('SENDGRID_FROM_EMAIL', 'noreply@7guardx.com'),
+    fromName: getOptionalEnv('SENDGRID_FROM_NAME', '7GuardX'),
     templates: {
       welcome: getOptionalEnv('SENDGRID_WELCOME_TEMPLATE_ID', ''),
       resetPassword: getOptionalEnv('SENDGRID_RESET_PASSWORD_TEMPLATE_ID', ''),
@@ -158,7 +158,7 @@ export const config = {
     sentryEnvironment: getOptionalEnv('SENTRY_ENVIRONMENT', 'production'),
     sentryTracesSampleRate: parseFloat(getOptionalEnv('SENTRY_TRACES_SAMPLE_RATE', '0.1')),
     newRelicLicenseKey: getOptionalEnv('NEW_RELIC_LICENSE_KEY', ''),
-    newRelicAppName: getOptionalEnv('NEW_RELIC_APP_NAME', 'UAE7Guard'),
+    newRelicAppName: getOptionalEnv('NEW_RELIC_APP_NAME', '7GuardX'),
   },
 
   // Redis (for caching and sessions)
@@ -192,8 +192,8 @@ export const config = {
   // Mobile App
   mobile: {
     capacitorServerUrl: getOptionalEnv('CAPACITOR_SERVER_URL', ''),
-    androidPackage: getOptionalEnv('CAPACITOR_ANDROID_PACKAGE', 'com.uae7guard.app'),
-    iosBundle: getOptionalEnv('CAPACITOR_IOS_BUNDLE', 'com.uae7guard.app'),
+    androidPackage: getOptionalEnv('CAPACITOR_ANDROID_PACKAGE', 'com.7guardx.app'),
+    iosBundle: getOptionalEnv('CAPACITOR_IOS_BUNDLE', 'com.7guardx.app'),
     fcmServerKey: getOptionalEnv('FCM_SERVER_KEY', ''),
     fcmSenderId: getOptionalEnv('FCM_SENDER_ID', ''),
     forceUpdateVersion: getOptionalEnv('FORCE_UPDATE_VERSION', '1.0.0'),

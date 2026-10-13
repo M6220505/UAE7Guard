@@ -1,16 +1,16 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'com.uae7guard.crypto',
-  appName: 'UAE7Guard',
+  appId: 'com.7guardx.crypto',
+  appName: '7GuardX',
   webDir: 'dist/public',
   server: {
     androidScheme: 'https',
     // Allow the app to make requests to the backend
     allowNavigation: [
-      'https://uae7guard.com',
-      'https://*.uae7guard.com',
-      'https://uae7guard.vercel.app',
+      'https://7guardx.com',
+      'https://*.7guardx.com',
+      'https://7guardx.vercel.app',
       'https://*.vercel.app',
       'https://*.railway.app',
       'https://*.up.railway.app',

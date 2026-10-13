@@ -853,7 +853,7 @@ export async function registerRoutes(
         severities: existingReports.map(r => r.severity),
       };
 
-      const systemPrompt = `You are UAE7Guard's AI Security Analyst, specialized in cryptocurrency fraud detection and prevention for UAE investors. Analyze wallet addresses for potential scam indicators.
+      const systemPrompt = `You are 7GuardX's AI Security Analyst, specialized in cryptocurrency fraud detection and prevention for UAE investors. Analyze wallet addresses for potential scam indicators.
 
 Your analysis should consider:
 1. Historical threat reports in our database
@@ -1413,7 +1413,7 @@ Provide:
       const pdfBuffer = await generatePDFReport(report as SovereignReport);
       
       res.setHeader("Content-Type", "application/pdf");
-      res.setHeader("Content-Disposition", `attachment; filename="UAE7Guard-${report.reportId}.pdf"`);
+      res.setHeader("Content-Disposition", `attachment; filename="7GuardX-${report.reportId}.pdf"`);
       res.setHeader("Content-Length", pdfBuffer.length);
       res.send(pdfBuffer);
     } catch (error) {
@@ -2091,7 +2091,7 @@ Return ONLY valid JSON with this structure:
       // Default test email
       const sent = await sendEmail({
         to,
-        subject: 'UAE7Guard Test Email',
+        subject: '7GuardX Test Email',
         html: '<h1>Test Email</h1><p>If you received this, email configuration is working!</p>',
       });
       

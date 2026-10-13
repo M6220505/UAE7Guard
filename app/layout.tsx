@@ -5,9 +5,9 @@ import { I18nProvider } from '@/components/i18n-provider'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'UAE7Guard - Blockchain Security Platform',
+  title: '7GuardX - Blockchain Security Platform',
   description: 'Protect your crypto assets in the UAE with AI-powered scam detection, real-time monitoring, and secure escrow services',
-  generator: 'UAE7Guard',
+  generator: '7GuardX',
   icons: {
     icon: [
       {

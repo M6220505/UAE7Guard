@@ -102,7 +102,7 @@ export default function HomePage() {
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-600 text-white font-bold text-sm">
               U7
             </div>
-            <span className="text-lg font-bold tracking-tight">UAE7Guard</span>
+            <span className="text-lg font-bold tracking-tight">7GuardX</span>
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -267,12 +267,12 @@ export default function HomePage() {
               <div className="flex h-7 w-7 items-center justify-center rounded-md bg-emerald-600 text-white font-bold text-xs">
                 U7
               </div>
-              <span className="text-sm font-medium">UAE7Guard</span>
+              <span className="text-sm font-medium">7GuardX</span>
             </div>
             <p className="text-xs text-muted-foreground">
               {locale === "ar"
-                ? "\u00a9 2024 UAE7Guard. \u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629."
-                : "\u00a9 2024 UAE7Guard. All rights reserved."}
+                ? "\u00a9 2024 7GuardX. \u062c\u0645\u064a\u0639 \u0627\u0644\u062d\u0642\u0648\u0642 \u0645\u062d\u0641\u0648\u0638\u0629."
+                : "\u00a9 2024 7GuardX. All rights reserved."}
             </p>
           </div>
         </div>

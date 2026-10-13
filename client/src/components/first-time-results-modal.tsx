@@ -10,7 +10,7 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
-const RESULTS_ACKNOWLEDGMENT_KEY = "uae7guard_results_acknowledged";
+const RESULTS_ACKNOWLEDGMENT_KEY = "7guardx_results_acknowledged";
 
 interface FirstTimeResultsModalProps {
   open: boolean;
@@ -27,7 +27,7 @@ export function FirstTimeResultsModal({ open, onAccept, onCancel }: FirstTimeRes
             Important Notice
           </AlertDialogTitle>
           <AlertDialogDescription className="text-amber-200/70 text-base leading-relaxed pt-2">
-            UAE7Guard provides informational risk indicators only. Results are not definitive
+            7GuardX provides informational risk indicators only. Results are not definitive
             and should not be used as the sole basis for financial or legal decisions.
           </AlertDialogDescription>
         </AlertDialogHeader>

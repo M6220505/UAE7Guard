@@ -163,11 +163,11 @@ function SimpleLayout({ children }: { children: React.ReactNode }) {
             <div className="h-12 w-12 rounded-xl overflow-hidden bg-[#1a1f2e] flex items-center justify-center flex-shrink-0">
               <img
                 src="/logo.png"
-                alt="UAE7Guard"
+                alt="7GuardX"
                 className="h-full w-full object-cover"
               />
             </div>
-            <span className="font-bold text-lg">UAE7Guard</span>
+            <span className="font-bold text-lg">7GuardX</span>
           </Link>
           <div className="flex items-center gap-2">
             <LanguageToggle />

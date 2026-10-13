@@ -3,7 +3,7 @@
 import React, { useState, useCallback, useEffect } from "react"
 import { I18nContext, getTranslations, type Locale } from "@/lib/i18n"
 
-const STORAGE_KEY = "uae7guard-locale"
+const STORAGE_KEY = "7guardx-locale"
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en")

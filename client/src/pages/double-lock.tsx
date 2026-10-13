@@ -194,7 +194,7 @@ export default function DoubleLock() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `UAE7Guard_Report_${report?.reportId || "unknown"}.txt`;
+    a.download = `7GuardX_Report_${report?.reportId || "unknown"}.txt`;
     a.click();
     URL.revokeObjectURL(url);
   };

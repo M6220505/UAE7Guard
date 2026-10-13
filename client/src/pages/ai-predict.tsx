@@ -222,7 +222,7 @@ export default function AiPredict() {
                 What AI Analyzes
               </h4>
               <ul className="text-sm text-muted-foreground space-y-1">
-                <li>Community reports in UAE7Guard database</li>
+                <li>Community reports in 7GuardX database</li>
                 <li>Observed patterns associated with concerning activity</li>
                 <li>Available compliance indicators</li>
                 <li>Transaction value context assessment</li>
@@ -363,7 +363,7 @@ export default function AiPredict() {
               </div>
               <h4 className="font-semibold mb-1">Database Check</h4>
               <p className="text-sm text-muted-foreground">
-                Cross-references with UAE7Guard's community report database
+                Cross-references with 7GuardX's community report database
               </p>
             </div>
             <div className="p-4 rounded-lg bg-muted/50">

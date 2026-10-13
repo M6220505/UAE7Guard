@@ -95,7 +95,7 @@ export default function Admin() {
             </form>
             <div className="mt-4 text-center">
               <a
-                href="mailto:admin@uae7guard.com?subject=Admin%20Password%20Reset%20Request"
+                href="mailto:admin@7guardx.com?subject=Admin%20Password%20Reset%20Request"
                 className="text-sm text-primary hover:underline"
               >
                 Forgot password? Contact support
