@@ -126,13 +126,13 @@ const knownScamAddresses = [
 ];
 
 const investigators = [
-  { username: "CryptoHunter_AE", email: "hunter@uae7guard.com", rank: "Sentinel", points: 15420, verified: 89 },
-  { username: "BlockchainWatch", email: "watch@uae7guard.com", rank: "Investigator", points: 8750, verified: 45 },
-  { username: "DeFiDetective", email: "detective@uae7guard.com", rank: "Investigator", points: 7200, verified: 38 },
-  { username: "ChainAnalyst", email: "analyst@uae7guard.com", rank: "Analyst", points: 4500, verified: 22 },
-  { username: "ScamBuster_Dubai", email: "buster@uae7guard.com", rank: "Analyst", points: 3800, verified: 18 },
-  { username: "DubaiGuardian", email: "guardian@uae7guard.com", rank: "Novice", points: 1200, verified: 8 },
-  { username: "UAECryptoWatch", email: "uaewatch@uae7guard.com", rank: "Novice", points: 650, verified: 4 },
+  { username: "CryptoHunter_AE", email: "hunter@7guardx.com", rank: "Sentinel", points: 15420, verified: 89 },
+  { username: "BlockchainWatch", email: "watch@7guardx.com", rank: "Investigator", points: 8750, verified: 45 },
+  { username: "DeFiDetective", email: "detective@7guardx.com", rank: "Investigator", points: 7200, verified: 38 },
+  { username: "ChainAnalyst", email: "analyst@7guardx.com", rank: "Analyst", points: 4500, verified: 22 },
+  { username: "ScamBuster_Dubai", email: "buster@7guardx.com", rank: "Analyst", points: 3800, verified: 18 },
+  { username: "DubaiGuardian", email: "guardian@7guardx.com", rank: "Novice", points: 1200, verified: 8 },
+  { username: "UAECryptoWatch", email: "uaewatch@7guardx.com", rank: "Novice", points: 650, verified: 4 },
 ];
 
 export async function seedDatabase() {
@@ -188,7 +188,7 @@ export async function seedDatabase() {
   const [appleReviewUser] = await db.insert(users).values({
     username: "apple-reviewer",
     password: appleReviewPassword,
-    email: "applereview@uae7guard.com",
+    email: "applereview@7guardx.com",
     firstName: "Apple",
     lastName: "Reviewer",
     role: "user",
@@ -214,7 +214,7 @@ export async function seedDatabase() {
     // Add sample alert for Apple reviewers
     await db.insert(alerts).values({
       userId: appleReviewUser.id,
-      title: "Welcome to UAE7Guard",
+      title: "Welcome to 7GuardX",
       message: "Thank you for reviewing our app. This is a sample security alert notification.",
       severity: "low"
     }).onConflictDoNothing();
@@ -225,7 +225,7 @@ export async function seedDatabase() {
   const [demoUser] = await db.insert(users).values({
     username: "demo-user",
     password: hashedPassword,
-    email: "demo@uae7guard.com"
+    email: "demo@7guardx.com"
   }).onConflictDoNothing().returning();
 
   if (demoUser) {
@@ -272,6 +272,6 @@ export async function seedDatabase() {
   console.log("Database seeded successfully with:");
   console.log(`- ${investigators.length} investigators`);
   console.log(`- ${knownScamAddresses.length} verified threat reports`);
-  console.log("- Apple Review demo account (applereview@uae7guard.com / AppleReview2026)");
+  console.log("- Apple Review demo account (applereview@7guardx.com / AppleReview2026)");
   console.log("- Demo user with watchlist and alerts");
 }

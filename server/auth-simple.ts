@@ -9,7 +9,7 @@ import { db } from './db';
 import { users } from '@db/schema';
 import { eq } from 'drizzle-orm';
 
-const JWT_SECRET = process.env.SESSION_SECRET || 'uae7guard_secret_key';
+const JWT_SECRET = process.env.SESSION_SECRET || '7guardx_secret_key';
 const JWT_EXPIRES_IN = '7d';
 
 export interface AuthUser {

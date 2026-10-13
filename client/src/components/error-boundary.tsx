@@ -71,7 +71,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <div>
-              <h1 className="text-2xl font-bold text-white mb-2">UAE7Guard</h1>
+              <h1 className="text-2xl font-bold text-white mb-2">7GuardX</h1>
               <p className="text-gray-400 text-sm">
                 {this.state.isOnline
                   ? 'Something went wrong while loading the app.'

@@ -285,7 +285,7 @@ export default function ApiDocs() {
             API Documentation
           </h1>
           <p className="text-zinc-400">
-            Integrate UAE7Guard threat intelligence into your applications
+            Integrate 7GuardX threat intelligence into your applications
           </p>
         </div>
 
@@ -295,7 +295,7 @@ export default function ApiDocs() {
           </CardHeader>
           <CardContent>
             <code className="text-cyan-400 bg-zinc-950 px-3 py-2 rounded-lg block">
-              https://uae7guard.com/api
+              https://7guardx.com/api
             </code>
             <p className="text-zinc-500 text-sm mt-3">
               All API endpoints are relative to this base URL. Authentication is required for some endpoints.

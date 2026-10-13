@@ -88,7 +88,7 @@ export function AppLoader({ children, minLoadTime = 1000 }: AppLoaderProps) {
 
         {/* App Name */}
         <div>
-          <h1 className="text-3xl font-bold text-white">UAE7Guard</h1>
+          <h1 className="text-3xl font-bold text-white">7GuardX</h1>
           <p className="text-gray-500 text-sm mt-1">Crypto Safety Tool</p>
         </div>
 

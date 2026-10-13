@@ -10,7 +10,7 @@ const logger = createLogger("auth")
 // =============================================================================
 
 // Apple Review Demo Account (for TestFlight & App Store Review)
-const APPLE_REVIEW_EMAIL = "applereview@uae7guard.com"
+const APPLE_REVIEW_EMAIL = "applereview@7guardx.com"
 const APPLE_REVIEW_PASSWORD = process.env.APPLE_REVIEW_PASSWORD || "AppleReview2026"
 
 export async function POST(request: Request) {

@@ -75,7 +75,7 @@ export function registerAuthRoutes(app: Express) {
       const data = loginSchema.parse(req.body);
 
       // Apple Review Demo Account Bypass (for TestFlight & App Store Review)
-      const APPLE_REVIEW_EMAIL = "applereview@uae7guard.com";
+      const APPLE_REVIEW_EMAIL = "applereview@7guardx.com";
       const APPLE_REVIEW_PASSWORD = process.env.APPLE_REVIEW_PASSWORD || "AppleReview2026";
 
       // Case-insensitive email comparison for demo account
@@ -291,20 +291,20 @@ export function registerAuthRoutes(app: Express) {
         try {
           // Generate reset token (valid for 1 hour)
           const resetToken = Buffer.from(`${user.id}:${Date.now() + 3600000}`).toString('base64');
-          const resetUrl = `${process.env.RAILWAY_STATIC_URL || 'https://uae7guard.com'}/reset-password?token=${resetToken}`;
+          const resetUrl = `${process.env.RAILWAY_STATIC_URL || 'https://7guardx.com'}/reset-password?token=${resetToken}`;
 
           await resend.emails.send({
-            from: process.env.FROM_EMAIL || 'noreply@uae7guard.com',
+            from: process.env.FROM_EMAIL || 'noreply@7guardx.com',
             to: email,
-            subject: 'Reset Your UAE7Guard Password',
+            subject: 'Reset Your 7GuardX Password',
             html: `
               <h2>Password Reset Request</h2>
-              <p>You requested to reset your password for your UAE7Guard account.</p>
+              <p>You requested to reset your password for your 7GuardX account.</p>
               <p>Click the link below to reset your password (valid for 1 hour):</p>
               <p><a href="${resetUrl}">${resetUrl}</a></p>
               <p>If you didn't request this, please ignore this email.</p>
               <br>
-              <p>- UAE7Guard Team</p>
+              <p>- 7GuardX Team</p>
             `,
           });
 

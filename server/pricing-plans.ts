@@ -1,5 +1,5 @@
 /**
- * UAE7Guard Pricing Plans & Features
+ * 7GuardX Pricing Plans & Features
  * Real pricing structure for the platform
  */
 

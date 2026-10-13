@@ -162,7 +162,7 @@ export default function Dashboard() {
               <div className="text-center space-y-2">
                 <div className="flex items-center justify-center gap-2 text-muted-foreground">
                   <Shield className="h-4 w-4" />
-                  <span className="text-xs font-medium">UAE7Guard</span>
+                  <span className="text-xs font-medium">7GuardX</span>
                 </div>
                 <p className="text-xs text-muted-foreground">
                   PDPL Compliant | VARA Guidelines

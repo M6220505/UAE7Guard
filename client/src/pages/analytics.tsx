@@ -213,7 +213,7 @@ export default function Analytics() {
             Platform Analytics
           </h1>
           <p className="text-zinc-400">
-            Real-time insights and statistics from the UAE7Guard threat intelligence network
+            Real-time insights and statistics from the 7GuardX threat intelligence network
           </p>
         </div>
 

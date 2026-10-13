@@ -1,12 +1,12 @@
 import { getUncachableStripeClient } from './stripeClient';
 
 async function createProducts() {
-  console.log('Creating UAE7Guard subscription products in Stripe...');
+  console.log('Creating 7GuardX subscription products in Stripe...');
   
   const stripe = await getUncachableStripeClient();
 
   // Check if products already exist
-  const existingProducts = await stripe.products.search({ query: "metadata['app']:'uae7guard'" });
+  const existingProducts = await stripe.products.search({ query: "metadata['app']:'7guardx'" });
   if (existingProducts.data.length > 0) {
     console.log('Products already exist, skipping creation');
     console.log('Existing products:', existingProducts.data.map(p => p.name));
@@ -18,7 +18,7 @@ async function createProducts() {
     name: 'Basic Plan',
     description: 'Unlimited wallet checks, watchlist (10 addresses), email alerts, priority report submission',
     metadata: {
-      app: 'uae7guard',
+      app: '7guardx',
       tier: 'basic',
       features: JSON.stringify([
         'Unlimited wallet checks',
@@ -54,7 +54,7 @@ async function createProducts() {
     name: 'Pro Plan',
     description: 'Everything in Basic + unlimited watchlist, AI predictions, real-time monitoring, API access, priority support',
     metadata: {
-      app: 'uae7guard',
+      app: '7guardx',
       tier: 'pro',
       features: JSON.stringify([
         'Everything in Basic',

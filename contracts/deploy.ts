@@ -1,5 +1,5 @@
 /**
- * Deploy UAE7Guard Smart Contracts
+ * Deploy 7GuardX Smart Contracts
  * Supports multiple networks (testnet + mainnet)
  */
 

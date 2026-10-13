@@ -13,9 +13,9 @@ import { Capacitor } from '@capacitor/core';
 // 🔥 IMPORTANT: Update this URL to your actual backend deployment!
 //
 // Deployment Options:
-//   1. Replit: 'https://uae7guard-yourusername.repl.co'
+//   1. Replit: 'https://7guardx-yourusername.repl.co'
 //   2. Railway: 'https://web-production-2731e.up.railway.app'
-//   3. Custom domain: 'https://api.uae7guard.com'
+//   3. Custom domain: 'https://api.7guardx.com'
 //   4. Environment variable: Set VITE_API_BASE_URL during build
 //
 // To override at build time:
@@ -33,7 +33,7 @@ import { Capacitor } from '@capacitor/core';
 //    - Update PRODUCTION_API_URL below to match your deployment URL
 //    - Rebuild the app: npm run build && npx cap sync
 //
-const PRODUCTION_API_URL = import.meta.env.VITE_API_BASE_URL || 'https://uae7guard.com';
+const PRODUCTION_API_URL = import.meta.env.VITE_API_BASE_URL || 'https://7guardx.com';
 
 // Development API URL (when testing mobile app locally)
 // Can be overridden with VITE_DEV_API_URL environment variable

@@ -23,7 +23,7 @@ export async function getDemoUserId(): Promise<string> {
   
   const newUser = await storage.createUser({
     username: DEMO_USERNAME,
-    email: "demo@uae7guard.com",
+    email: "demo@7guardx.com",
     password: demoPassword
   });
   

@@ -849,7 +849,7 @@ export default function EscrowPage() {
         </Card>
 
         <div className="text-center text-xs text-zinc-600">
-          <p>Powered by UAE7Guard Sovereign Protocol</p>
+          <p>Powered by 7GuardX Sovereign Protocol</p>
         </div>
       </div>
     </div>

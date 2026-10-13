@@ -35,7 +35,7 @@ interface CheckResult {
 export async function healthCheck(req: Request, res: Response): Promise<void> {
   res.status(200).json({
     status: 'ok',
-    service: 'UAE7Guard API',
+    service: '7GuardX API',
     timestamp: new Date().toISOString(),
     uptime: process.uptime(),
     environment: config.env,

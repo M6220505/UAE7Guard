@@ -23,10 +23,10 @@ export function generatePDFReport(report: SovereignReport): Promise<Buffer> {
         size: "A4",
         margin: 50,
         info: {
-          Title: `UAE7Guard Report - ${report.reportId}`,
-          Author: "UAE7Guard",
+          Title: `7GuardX Report - ${report.reportId}`,
+          Author: "7GuardX",
           Subject: "Wallet Verification Report",
-          Keywords: "blockchain, verification, risk, UAE7Guard",
+          Keywords: "blockchain, verification, risk, 7GuardX",
         },
       });
 
@@ -46,7 +46,7 @@ export function generatePDFReport(report: SovereignReport): Promise<Buffer> {
       doc
         .fontSize(28)
         .fillColor("#ffffff")
-        .text("UAE7GUARD", 50, 40, { align: "center" });
+        .text("7GUARDX", 50, 40, { align: "center" });
 
       doc
         .fontSize(14)
@@ -275,7 +275,7 @@ export function generatePDFReport(report: SovereignReport): Promise<Buffer> {
         .fontSize(8)
         .fillColor("#999999")
         .text(
-          "This report is cryptographically signed and stored in UAE7Guard Encrypted Vault",
+          "This report is cryptographically signed and stored in 7GuardX Encrypted Vault",
           50,
           footerY + 10,
           { align: "center" }
@@ -283,7 +283,7 @@ export function generatePDFReport(report: SovereignReport): Promise<Buffer> {
 
       doc
         .fontSize(8)
-        .text("www.uae7guard.com | support@uae7guard.com", 50, footerY + 22, {
+        .text("www.7guardx.com | support@7guardx.com", 50, footerY + 22, {
           align: "center",
         });
 

@@ -165,17 +165,17 @@ export function generateSovereignReport(input: SovereignReportInput): SovereignR
     } : undefined,
     threatDatabase: {
       verifiedThreats: input.verifiedThreats,
-      database: "UAE7Guard Verified Threat Database",
+      database: "7GuardX Verified Threat Database",
       lastUpdated: now.toISOString(),
     },
     legalDisclaimer: {
-      en: "This report is generated for informational purposes only and does not constitute legal or financial advice. The risk assessment is based on available blockchain data and AI analysis at the time of generation. UAE7Guard is not liable for any decisions made based on this report. For transactions exceeding AED 500,000, we recommend consulting with licensed legal counsel.",
+      en: "This report is generated for informational purposes only and does not constitute legal or financial advice. The risk assessment is based on available blockchain data and AI analysis at the time of generation. 7GuardX is not liable for any decisions made based on this report. For transactions exceeding AED 500,000, we recommend consulting with licensed legal counsel.",
     },
     auditTrail: {
       transactionHash: encryptedAudit.transactionHash,
       dataHash: encryptedAudit.dataHash,
       encryptedAt: encryptedAudit.timestampUtc.toISOString(),
-      storageLocation: "UAE7Guard Encrypted Vault (PostgreSQL + AES-256)",
+      storageLocation: "7GuardX Encrypted Vault (PostgreSQL + AES-256)",
     },
   };
 }
@@ -184,7 +184,7 @@ export function formatReportForDisplay(report: SovereignReport): string {
   const divider = "═".repeat(60);
   const lines = [
     divider,
-    "                    UAE7GUARD SOVEREIGN VERIFICATION REPORT",
+    "                    7GUARDX SOVEREIGN VERIFICATION REPORT",
     divider,
     "",
     `Report ID: ${report.reportId}`,
@@ -222,7 +222,7 @@ export function formatReportForDisplay(report: SovereignReport): string {
     `Encrypted At: ${report.auditTrail.encryptedAt}`,
     "",
     divider,
-    "This report is cryptographically signed and stored in UAE7Guard Vault",
+    "This report is cryptographically signed and stored in 7GuardX Vault",
     divider,
   ];
 

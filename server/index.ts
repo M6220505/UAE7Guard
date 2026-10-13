@@ -50,8 +50,8 @@ const corsOptions = {
         origin === 'http://localhost:5173' ||
         origin === 'http://localhost:5000' ||
         origin.endsWith('.replit.dev') ||
-        origin === 'https://uae7guard.com' ||
-        origin.endsWith('.uae7guard.com')) {
+        origin === 'https://7guardx.com' ||
+        origin.endsWith('.7guardx.com')) {
       callback(null, true);
     } else {
       callback(null, true); // Allow all origins for now (can be restricted later)

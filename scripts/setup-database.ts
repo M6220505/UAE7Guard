@@ -1,6 +1,6 @@
 #!/usr/bin/env tsx
 /**
- * UAE7Guard Database Setup Script
+ * 7GuardX Database Setup Script
  *
  * This script automatically initializes the database with:
  * - All required tables and indexes
@@ -187,11 +187,11 @@ async function displaySummary(tables: string[]): Promise<void> {
 
   log(`\n🔑 Demo Accounts:`, 'cyan');
   log(`   Admin User:`, 'yellow');
-  log(`     Email: admin@uae7guard.com`, 'reset');
+  log(`     Email: admin@7guardx.com`, 'reset');
   log(`     Password: admin123456`, 'reset');
 
   log(`   Apple Review Account:`, 'yellow');
-  log(`     Email: applereview@uae7guard.com`, 'reset');
+  log(`     Email: applereview@7guardx.com`, 'reset');
   log(`     Password: AppleReview2024!`, 'reset');
 
   log(`\n💳 Subscription Plans:`, 'cyan');
@@ -279,7 +279,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const options = parseArgs();
 
   log('\n' + '='.repeat(60), 'bright');
-  log('UAE7Guard Database Setup', 'bright');
+  log('7GuardX Database Setup', 'bright');
   log('='.repeat(60), 'bright');
 
   if (options.force) {

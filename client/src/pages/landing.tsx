@@ -13,7 +13,7 @@ export default function LandingPage() {
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center">
                 <Shield className="w-6 h-6 text-white" />
               </div>
-              <span className="text-xl font-bold text-white">UAE7Guard</span>
+              <span className="text-xl font-bold text-white">7GuardX</span>
             </a>
           </Link>
           
@@ -190,7 +190,7 @@ export default function LandingPage() {
             Ready to Protect Your Assets?
           </h2>
           <p className="text-green-50 text-lg mb-8 max-w-2xl mx-auto">
-            Join 1,250+ users who trust UAE7Guard to keep their crypto safe
+            Join 1,250+ users who trust 7GuardX to keep their crypto safe
           </p>
           <Link href="/signup">
             <Button size="lg" className="bg-white text-green-600 hover:bg-green-50 text-lg px-8">
@@ -208,7 +208,7 @@ export default function LandingPage() {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Shield className="w-6 h-6 text-green-500" />
-                <span className="font-bold text-white">UAE7Guard</span>
+                <span className="font-bold text-white">7GuardX</span>
               </div>
               <p className="text-slate-400 text-sm">
                 Enterprise-grade crypto fraud detection platform
@@ -234,13 +234,13 @@ export default function LandingPage() {
               <h3 className="font-semibold text-white mb-4">Company</h3>
               <ul className="space-y-2 text-slate-400 text-sm">
                 <li><a href="#about" className="hover:text-white">About</a></li>
-                <li><a href="mailto:support@uae7guard.com" className="hover:text-white">Contact</a></li>
+                <li><a href="mailto:support@7guardx.com" className="hover:text-white">Contact</a></li>
                 <li><a href="#" className="hover:text-white">Privacy</a></li>
               </ul>
             </div>
           </div>
           <div className="border-t border-slate-800 mt-12 pt-8 text-center text-slate-400 text-sm">
-            © 2026 UAE7Guard. All rights reserved.
+            © 2026 7GuardX. All rights reserved.
           </div>
         </div>
       </footer>

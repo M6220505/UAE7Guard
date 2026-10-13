@@ -165,7 +165,7 @@ export async function resetPassword(email: string) {
   if (!supabase) throw new Error('Supabase is not configured')
 
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${process.env.APP_URL || 'https://uae7guard.com'}/reset-password`,
+    redirectTo: `${process.env.APP_URL || 'https://7guardx.com'}/reset-password`,
   })
   if (error) throw error
 }

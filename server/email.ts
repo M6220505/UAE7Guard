@@ -84,11 +84,11 @@ export async function sendThreatAlert(data: ThreatAlertEmail): Promise<boolean> 
     const msg = {
       to: data.to,
       from: fromEmail,
-      subject: `🚨 UAE7Guard - تنبيه تهديد جديد / New Threat Alert`,
+      subject: `🚨 7GuardX - تنبيه تهديد جديد / New Threat Alert`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; margin-bottom: 20px;">
-            <h1 style="color: #1a1a2e;">UAE7Guard</h1>
+            <h1 style="color: #1a1a2e;">7GuardX</h1>
             <p style="color: #666;">نظام حماية العملات المشفرة</p>
           </div>
           
@@ -113,8 +113,8 @@ export async function sendThreatAlert(data: ThreatAlertEmail): Promise<boolean> 
           </div>
           
           <div style="text-align: center; color: #888; font-size: 12px;">
-            <p>هذا البريد تم إرساله تلقائياً من UAE7Guard</p>
-            <p>This email was sent automatically from UAE7Guard</p>
+            <p>هذا البريد تم إرساله تلقائياً من 7GuardX</p>
+            <p>This email was sent automatically from 7GuardX</p>
           </div>
         </div>
       `
@@ -157,11 +157,11 @@ export async function sendReportConfirmation(data: ReportConfirmationEmail): Pro
     const msg = {
       to: data.to,
       from: fromEmail,
-      subject: `UAE7Guard - تحديث حالة البلاغ #${data.reportId} / Report Status Update`,
+      subject: `7GuardX - تحديث حالة البلاغ #${data.reportId} / Report Status Update`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; margin-bottom: 20px;">
-            <h1 style="color: #1a1a2e;">UAE7Guard</h1>
+            <h1 style="color: #1a1a2e;">7GuardX</h1>
             <p style="color: #666;">نظام حماية العملات المشفرة</p>
           </div>
           
@@ -206,11 +206,11 @@ export async function sendWelcomeEmail(data: WelcomeEmail): Promise<boolean> {
     const msg = {
       to: data.to,
       from: fromEmail,
-      subject: `مرحباً بك في UAE7Guard / Welcome to UAE7Guard`,
+      subject: `مرحباً بك في 7GuardX / Welcome to 7GuardX`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
           <div style="text-align: center; margin-bottom: 20px;">
-            <h1 style="color: #1a1a2e;">UAE7Guard</h1>
+            <h1 style="color: #1a1a2e;">7GuardX</h1>
             <p style="color: #666;">نظام حماية العملات المشفرة</p>
           </div>
           
@@ -218,10 +218,10 @@ export async function sendWelcomeEmail(data: WelcomeEmail): Promise<boolean> {
             <h2 style="color: #333; margin-bottom: 15px;">مرحباً ${data.firstName}! / Welcome ${data.firstName}!</h2>
             
             <p style="color: #555; line-height: 1.6;">
-              شكراً لانضمامك إلى UAE7Guard. نحن سعداء بوجودك معنا في مهمتنا لحماية مجتمع العملات المشفرة.
+              شكراً لانضمامك إلى 7GuardX. نحن سعداء بوجودك معنا في مهمتنا لحماية مجتمع العملات المشفرة.
             </p>
             <p style="color: #555; line-height: 1.6;">
-              Thank you for joining UAE7Guard. We're glad to have you with us in our mission to protect the crypto community.
+              Thank you for joining 7GuardX. We're glad to have you with us in our mission to protect the crypto community.
             </p>
             
             <div style="background: white; border-radius: 6px; padding: 15px; margin-top: 20px;">
@@ -236,13 +236,13 @@ export async function sendWelcomeEmail(data: WelcomeEmail): Promise<boolean> {
           </div>
           
           <div style="text-align: center;">
-            <a href="https://uae7guard.com" style="display: inline-block; background: #3b82f6; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
+            <a href="https://7guardx.com" style="display: inline-block; background: #3b82f6; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold;">
               ابدأ الآن / Get Started
             </a>
           </div>
           
           <div style="text-align: center; color: #888; font-size: 12px; margin-top: 30px;">
-            <p>UAE7Guard - حماية مجتمع العملات المشفرة</p>
+            <p>7GuardX - حماية مجتمع العملات المشفرة</p>
           </div>
         </div>
       `

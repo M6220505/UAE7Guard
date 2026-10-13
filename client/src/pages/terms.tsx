@@ -9,7 +9,7 @@ export default function Terms() {
     en: {
       title: "Terms of Service",
       subtitle: "Effective Date: January 2026",
-      intro: "By using UAE7Guard, you agree to these simple terms. We've made them easy to understand.",
+      intro: "By using 7GuardX, you agree to these simple terms. We've made them easy to understand.",
       sections: [
         {
           icon: Shield,
@@ -60,13 +60,13 @@ export default function Terms() {
         },
       ],
       educationalNote: "Educational Purpose",
-      educationalDesc: "UAE7Guard is designed for educational and awareness purposes. We help users learn about cryptocurrency scams and check addresses, but we are not a substitute for professional financial or legal advice.",
+      educationalDesc: "7GuardX is designed for educational and awareness purposes. We help users learn about cryptocurrency scams and check addresses, but we are not a substitute for professional financial or legal advice.",
       updated: "Last updated: January 2026",
     },
     ar: {
       title: "شروط الخدمة",
       subtitle: "تاريخ السريان: يناير 2026",
-      intro: "باستخدام UAE7Guard، أنت توافق على هذه الشروط البسيطة. لقد جعلناها سهلة الفهم.",
+      intro: "باستخدام 7GuardX، أنت توافق على هذه الشروط البسيطة. لقد جعلناها سهلة الفهم.",
       sections: [
         {
           icon: Shield,
@@ -117,7 +117,7 @@ export default function Terms() {
         },
       ],
       educationalNote: "الغرض التعليمي",
-      educationalDesc: "تم تصميم UAE7Guard للأغراض التعليمية والتوعوية. نحن نساعد المستخدمين على التعرف على عمليات الاحتيال في العملات الرقمية وفحص العناوين، لكننا لسنا بديلاً عن النصيحة المالية أو القانونية المهنية.",
+      educationalDesc: "تم تصميم 7GuardX للأغراض التعليمية والتوعوية. نحن نساعد المستخدمين على التعرف على عمليات الاحتيال في العملات الرقمية وفحص العناوين، لكننا لسنا بديلاً عن النصيحة المالية أو القانونية المهنية.",
       updated: "آخر تحديث: يناير 2026",
     },
   };
